@@ -1,0 +1,42 @@
+name: Missing or wrong tracker
+description: Tattle missed a tracker domain, or labelled one wrong.
+labels: ["trackers", "good first issue"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: The domain as it appears in your report, e.g. sdk.example-ads.com
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company that runs it
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What it does
+      options:
+        - Advertising
+        - Attribution
+        - Analytics
+        - Session replay
+        - Engagement
+        - Social
+        - Data broker
+        - Diagnostics (crash or performance reporting)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link showing the domain belongs to that company (SDK docs, a public blocklist, a privacy policy).
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Please don't paste your whole App Privacy Report. It lists every app on your phone.
