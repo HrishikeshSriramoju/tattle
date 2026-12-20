@@ -538,6 +538,23 @@
     saveBlob(new Blob([$('#block-text').value], { type: 'text/plain' }), 'tattle-blocklist.txt');
   });
 
+  function csvName(kind) {
+    var r = state.report;
+    var date = new Date(r && r.end != null ? r.end : Date.now()).toISOString().slice(0, 10);
+    return 'tattle-' + (state.sample ? 'sample-' : '') + kind + '-' + date + '.csv';
+  }
+  function saveCsv(text, kind) {
+    saveBlob(new Blob([text], { type: 'text/csv;charset=utf-8' }), csvName(kind));
+  }
+  $('#btn-csv').addEventListener('click', function () {
+    var r = state.report;
+    $('#csv-domains-count').textContent = plural(T.domainRows(r, T.appName).length, 'row') + ' \u00b7 ' + csvName('domains');
+    $('#csv-sensors-count').textContent = plural(T.sensorRows(r, T.appName).length, 'row') + ' \u00b7 ' + csvName('sensors');
+    $('#dlg-csv').showModal();
+  });
+  $('#csv-domains').addEventListener('click', function () { saveCsv(T.domainsCsv(state.report, T.appName), 'domains'); });
+  $('#csv-sensors').addEventListener('click', function () { saveCsv(T.sensorsCsv(state.report, T.appName), 'sensors'); });
+
   $('#btn-card').addEventListener('click', function () { drawCard(); $('#dlg-card').showModal(); });
   $('#card-download').addEventListener('click', function () {
     $('#card').toBlob(function (b) { if (b) saveBlob(b, 'tattle-report.png'); }, 'image/png');
