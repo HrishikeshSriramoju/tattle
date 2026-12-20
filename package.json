@@ -5,7 +5,7 @@
   "description": "See which apps on your iPhone are talking to trackers, from your App Privacy Report. Runs entirely in your browser.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "engines": {
     "node": ">=18"
