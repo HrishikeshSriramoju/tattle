@@ -1,0 +1,6 @@
+{"stream":"com.apple.privacy.accounting.stream.tcc","accessor":{"identifier":"com.old.Beta","identifierType":"bundleID"},"tccService":"kTCCServiceAddressBook","identifier":"B1","kind":"event","timestamp":"2021-06-09T14:19:48.270-05:00","version":3}
+this line is not json
+{"domain":"<img src=x onerror=alert('domain')>.example","bundleID":"com.evil.<b>App</b>","hits":2,"initiatedType":"AppInitiated","context":"","domainType":1,"domainOwner":"","firstTimeStamp":"2026-12-10T10:00:00Z","timeStamp":"2026-12-11T10:00:00Z","type":"networkActivity"}
+{"domain":"app-measurement.com","bundleID":"com.evil.<b>App</b>","hits":5,"initiatedType":"AppInitiated","context":"","domainType":1,"domainOwner":"","firstTimeStamp":"2026-12-10T10:00:00Z","timeStamp":"2026-12-11T10:00:00Z","type":"networkActivity"}
+{"domain":"api.mixpanel.com","hasApp.bundleName":"com.old.Beta","effectiveUserId":501,"domainType":1,"context":"","hits":4,"domainOwner":"","initiatedType":"AppInitiated","firstTimeStamp":"2021-06-09T10:00:00Z","timeStamp":"2021-06-09T11:00:00Z"}
+{"accessor":{"identifier":"com.evil.<b>App</b>","identifierType":"bundleID"},"category":"<script>alert(1)</script>","identifier":"Z","kind":"intervalBegin","timeStamp":"2026-12-10T10:00:00Z","type":"access"}
