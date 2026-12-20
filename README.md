@@ -27,6 +27,7 @@ Your iPhone already records every domain each app contacts and every time an app
 - **Which companies are watching**, like "Google is in 23 of your apps" or "Meta is in 14."
 - **What each tracker does**: advertising, attribution, analytics, session replay (recording your screen), data brokers and more.
 - **Who used your sensors**: every camera, microphone, location, contacts and photos access, with how long and when.
+- **CSV export** of every domain and sensor use, for Excel, Numbers or Google Sheets.
 - **A blocklist** of the exact tracker domains your apps used, for Pi-hole, AdGuard Home, NextDNS or a hosts file.
 - **A share card**, an image of your summary to post.
 
@@ -73,7 +74,7 @@ Tattle matches every domain in your report against [`js/trackers.js`](js/tracker
 - [x] Works offline, on phones, and with older iOS 15 report formats
 - [ ] Compare two reports (did deleting that app help?)
 - [ ] Timeline of when each app phones home
-- [ ] Export everything as CSV
+- [x] Export everything as CSV (domains and sensor use)
 - [ ] Installable as an offline app (PWA)
 - [ ] Translations
 

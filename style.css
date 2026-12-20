@@ -196,6 +196,16 @@ dialog::backdrop { background: rgba(5, 7, 12, .65); }
 .dlg textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font: 12.5px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
 .dlg canvas { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-top: 10px; }
 .dlg-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.csv-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.csv-option {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer;
+  padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2);
+}
+.csv-option:hover, .csv-option:focus-visible { border-color: var(--accent); }
+.csv-option strong { font-size: 16px; }
+.csv-option span { color: var(--muted); font-size: 13.5px; }
+.csv-option .csv-count { color: var(--accent); font-weight: 600; margin-top: auto; }
+@media (max-width: 640px) { .csv-options { grid-template-columns: 1fr; } }
 
 .foot { color: var(--muted); font-size: 13px; padding-top: 30px; padding-bottom: 40px; border-top: 1px solid var(--line); margin-top: 40px; }
 .foot p { max-width: 760px; }
