@@ -55,6 +55,16 @@ button, select, input, textarea { font: inherit; color: inherit; }
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 26c0-8 6-14 14-14s14 6 14 14v6l4 8H14l4-8z' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='5' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat;
 }
 .tag { color: var(--muted); font-size: 13px; }
+.links { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+.links a { color: var(--text); text-decoration: none; white-space: nowrap; }
+.links a:hover { color: var(--accent); }
+.links .star { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 13px; }
+.links .star:hover { border-color: var(--accent); }
+.links .star span { color: #ffb020; }
+.hero a, .foot a, .star-note a, .dom a { color: var(--accent); }
+.try-lookup { color: var(--muted); margin: 6px 0 0; }
+.star-note { color: var(--muted); text-align: center; margin: 0; }
+.dlist a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
 
 /* Landing */
 .hero { max-width: 760px; margin: 40px auto 0; text-align: center; }
@@ -207,11 +217,34 @@ dialog::backdrop { background: rgba(5, 7, 12, .65); }
 .csv-option .csv-count { color: var(--accent); font-weight: 600; margin-top: auto; }
 @media (max-width: 640px) { .csv-options { grid-template-columns: 1fr; } }
 
+/* Domain lookup page */
+.dom { max-width: 860px; }
+.dom h1 { font-size: clamp(26px, 4.4vw, 40px); margin: 28px 0 12px; }
+.dom .lede { margin: 0 0 20px; max-width: none; }
+.dom-search { width: 100%; padding: 14px 18px; font-size: 17px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+.dom-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.answer { margin-top: 12px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+.answer.known { border-color: var(--accent); }
+.dom-cta { margin: 14px 0 34px; }
+.dom-group { margin-bottom: 34px; }
+.dom-group h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; }
+.dom-group h2 small { color: var(--muted); font-weight: 500; font-size: 14px; }
+.dom-group > p { margin: 4px 0 12px; }
+.dom-table { table-layout: fixed; }
+.dom-table code { overflow-wrap: anywhere; }
+.faq h3 { font-size: 16px; margin: 20px 0 4px; }
+.faq p { margin: 0; color: var(--muted); }
+
 .foot { color: var(--muted); font-size: 13px; padding-top: 30px; padding-bottom: 40px; border-top: 1px solid var(--line); margin-top: 40px; }
 .foot p { max-width: 760px; }
 
 @media (max-width: 640px) {
   main, .top, .foot { padding: 0 14px; }
+  .top { padding-top: 14px; padding-bottom: 14px; }
+  .top .tag, .links a:not(.star) { display: none; }
+  .tbl.dom-table { display: table; }
+  .tbl.dom-table th:first-child, .tbl.dom-table td:first-child { min-width: 0; width: 44%; }
+  .tbl.dom-table td { overflow-wrap: anywhere; }
   .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tbl .hide-sm { display: none; }
   .tbl th, .tbl td { padding: 9px 10px; }

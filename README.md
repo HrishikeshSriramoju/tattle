@@ -6,7 +6,7 @@
 
 Drop in your iPhone's App Privacy Report and Tattle shows which apps contact ad networks and data companies, which companies are inside the most apps, and which apps used your camera, microphone and location.
 
-**[Open Tattle](https://hrishikeshsriramoju.github.io/tattle/)** · **[Try it with sample data](https://hrishikeshsriramoju.github.io/tattle/#sample)** · [How to get your report](#get-your-report) · [Is it private?](#is-it-private)
+**[Open Tattle](https://hrishikeshsriramoju.github.io/tattle/)** · **[Try it with sample data](https://hrishikeshsriramoju.github.io/tattle/#sample)** · **[Look up a domain](https://hrishikeshsriramoju.github.io/tattle/domains.html)** · [How to get your report](#get-your-report) · [Is it private?](#is-it-private)
 
 [![Tests](https://github.com/HrishikeshSriramoju/tattle/actions/workflows/ci.yml/badge.svg)](https://github.com/HrishikeshSriramoju/tattle/actions/workflows/ci.yml)
 ![No network requests](https://img.shields.io/badge/network_requests-0-3ecf8e)
@@ -28,6 +28,7 @@ Your iPhone already records every domain each app contacts and every time an app
 - **What each tracker does**: advertising, attribution, analytics, session replay (recording your screen), data brokers and more.
 - **Who used your sensors**: every camera, microphone, location, contacts and photos access, with how long and when.
 - **CSV export** of every domain and sensor use, for Excel, Numbers or Google Sheets.
+- **[Domain lookup](https://hrishikeshsriramoju.github.io/tattle/domains.html)**: "what is app-measurement.com?" answered without needing a report.
 - **A blocklist** of the exact tracker domains your apps used, for Pi-hole, AdGuard Home, NextDNS or a hosts file.
 - **A share card**, an image of your summary to post.
 
@@ -51,11 +52,11 @@ Yes. Your report never leaves the page, and you don't have to take that on trust
 - **The browser blocks it from sending anything.** The page's [Content Security Policy](index.html) sets `connect-src 'none'`, so the browser refuses every network request from the page. Even a bug or a bad pull request couldn't upload your file.
 - **Check it yourself.** Open your browser's developer tools, go to the Network tab and load a report. You'll see no requests.
 - **Use it offline.** [Download the ZIP](https://github.com/HrishikeshSriramoju/tattle/archive/refs/heads/main.zip), unzip it and open `index.html`. No internet needed.
-- **No analytics, cookies, fonts or CDNs.** The code is about 1,300 lines of plain JavaScript with no dependencies, so you can read all of it.
+- **No analytics, cookies, fonts or CDNs.** The code is about 1,500 lines of plain JavaScript with no dependencies, so you can read all of it.
 
 ## How Tattle decides what's a tracker
 
-Tattle matches every domain in your report against [`js/trackers.js`](js/trackers.js), a curated list of about 150 ad, attribution, analytics, session-replay, engagement and data-broker domains (a domain also matches its subdomains). To keep the ranking fair:
+Tattle matches every domain in your report against [`js/trackers.js`](js/trackers.js), a curated list of over 200 ad, attribution, analytics, session-replay, engagement and data-broker domains (a domain also matches its subdomains). To keep the ranking fair:
 
 - **Web pages are counted separately.** Trackers loaded by websites you opened in Safari or in an app's built-in browser are listed under that app, but they don't count toward the app's score, because the app didn't add them.
 - **A company's own apps aren't penalised.** Google Maps talking to Google's analytics is first party, so it's shown but not counted.
@@ -70,6 +71,7 @@ Tattle matches every domain in your report against [`js/trackers.js`](js/tracker
 - [x] Searchable list of every domain
 - [x] Blocklist export (Adblock syntax, hosts file, plain list)
 - [x] Share card image
+- [x] Domain lookup page
 - [x] Sample report so you can try it without a file
 - [x] Works offline, on phones, and with older iOS 15 report formats
 - [ ] Compare two reports (did deleting that app help?)

@@ -9,6 +9,7 @@
 <title>Tattle: which iPhone apps are talking to trackers?</title>
 <meta name="description" content="Open your iPhone's App Privacy Report and see which apps contact ad networks and data companies, and which used your camera, microphone and location. Runs entirely in your browser.">
 <meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://hrishikeshsriramoju.github.io/tattle/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tattle">
 <meta property="og:title" content="Tattle: which apps on your iPhone are talking to trackers?">
@@ -26,6 +27,10 @@
 <header class="top">
   <a class="brand" href="./" id="home"><span class="logo" aria-hidden="true"></span>Tattle</a>
   <span class="tag">iPhone App Privacy Report viewer</span>
+  <nav class="links">
+    <a href="domains.html">Look up a domain</a>
+    <a class="star" href="https://github.com/HrishikeshSriramoju/tattle" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Star on GitHub</a>
+  </nav>
 </header>
 
 <main id="landing">
@@ -39,6 +44,7 @@
     </label>
     <p id="error" class="error" role="alert" hidden></p>
     <p class="try"><button type="button" id="try-sample" class="linkish">No report yet? See it with sample data →</button></p>
+    <p class="try-lookup">Just curious about one domain? <a href="domains.html">Look up who’s behind it</a></p>
     <p class="promise"><span class="lock" aria-hidden="true"></span>Your report never leaves this page. Tattle has no server, and its Content Security Policy blocks every network request, so it couldn't upload your file even if it tried. You can also download it and use it offline.</p>
   </section>
 
@@ -78,6 +84,7 @@
   <section id="tab-companies" class="tab" role="tabpanel" hidden></section>
   <section id="tab-sensors" class="tab" role="tabpanel" hidden></section>
   <section id="tab-domains" class="tab" role="tabpanel" hidden></section>
+  <p class="star-note">Found something surprising? <a href="https://github.com/HrishikeshSriramoju/tattle" target="_blank" rel="noopener">Star Tattle on GitHub</a> so other people can find it.</p>
 </main>
 
 <dialog id="dlg-block">
@@ -139,7 +146,8 @@
 </dialog>
 
 <footer class="foot">
-  <p>Tattle is free and open source. It reads the file on your device and sends nothing anywhere. Tracker matches come from a curated list of ad, analytics and data company domains in <code>js/trackers.js</code>; if one is missing or wrong, it's a one-line pull request.</p>
+  <p>Tattle is free and open source. It reads the file on your device and sends nothing anywhere. Tracker matches come from a curated list of ad, analytics and data company domains in <code>js/trackers.js</code>.</p>
+  <p><a href="https://github.com/HrishikeshSriramoju/tattle" target="_blank" rel="noopener">Source code</a> · <a href="domains.html">Domain lookup</a> · <a href="https://github.com/HrishikeshSriramoju/tattle/issues/new?template=missing-tracker.yml" target="_blank" rel="noopener">Report a missing tracker</a></p>
 </footer>
 
 <script src="js/parse.js"></script>

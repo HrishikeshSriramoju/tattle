@@ -11,7 +11,7 @@ Thanks for helping. The most useful contribution is also the easiest: **adding a
    ```
    The format is `'domain': [company, category, product?]`. A domain also matches its subdomains, so add the shortest domain that belongs only to that company. Use the parent company as `company` and the brand as `product` when they differ (for example `['AppLovin', 'Attribution', 'Adjust']`).
 3. Categories: `Advertising`, `Attribution`, `Analytics`, `Session replay`, `Engagement`, `Social`, `Data broker`, `Diagnostics`.
-4. Run `npm test`.
+4. Run `npm test`. (The [lookup page](https://hrishikeshsriramoju.github.io/tattle/domains.html) is rebuilt from this list when the site deploys, so you don't need to touch `domains.html`.)
 5. In your pull request, link to where the domain comes from (SDK docs, a public blocklist, a privacy policy).
 
 Please don't add shared infrastructure that many unrelated services use (for example all of `googleapis.com` or `cloudfront.net`); match the specific tracking host instead.
