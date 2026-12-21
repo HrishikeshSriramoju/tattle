@@ -21,7 +21,7 @@ Drop in your iPhone's App Privacy Report and Tattle shows which apps contact ad 
 
 ---
 
-Your iPhone already records every domain each app contacts and every time an app uses your camera, mic, location, contacts or photos. Apple shows it as a long scrolling list. Tattle turns that file into answers:
+Your iPhone can record every domain each app contacts and every time an app uses your camera, mic, location, contacts or photos. It's off until you turn it on, and Apple shows the results as a long scrolling list. Tattle turns that file into answers:
 
 - **Which apps talk to trackers**, ranked by how many tracking companies each one contacts.
 - **Which companies are watching**, like "Google is in 23 of your apps" or "Meta is in 14."
