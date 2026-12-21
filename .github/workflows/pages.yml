@@ -24,6 +24,10 @@ jobs:
       - run: npm test
       - name: Collect the site files
         run: npm run build && mkdir -p _site/docs && cp -r index.html domains.html style.css js _site/ && cp docs/social.png _site/docs/
+      # GitHub Pages lets browsers cache files for 10 minutes. Versioned links
+      # stop a new page from loading with the previous stylesheet or scripts.
+      - name: Version the stylesheet and script links
+        run: sed -i -E "s#(href=\"style\.css|src=\"js/[a-z]+\.js)\"#\1?v=${GITHUB_SHA::7}\"#" _site/*.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
