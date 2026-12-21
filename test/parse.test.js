@@ -36,6 +36,14 @@ test('every tracker entry is well formed', () => {
   }
 });
 
+test('no tracker domain is listed twice', () => {
+  // A repeated key in an object literal silently overwrites the first one.
+  const source = require('node:fs').readFileSync(require.resolve('../js/trackers.js'), 'utf8');
+  const keys = Array.from(source.matchAll(/^    '([^']+)': \[/gm), (m) => m[1]);
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), []);
+  assert.equal(keys.length, Object.keys(TRACKERS).length);
+});
+
 test('ranks apps by tracking companies and aggregates hits per domain', () => {
   const r = parseReport(lines(
     net('com.a.one', 'app-measurement.com', { hits: 3 }),
