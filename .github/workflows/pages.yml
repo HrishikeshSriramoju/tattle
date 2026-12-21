@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - run: npm test
       - name: Collect the site files
-        run: mkdir -p _site/docs && cp -r index.html style.css js _site/ && cp docs/social.png _site/docs/
+        run: npm run build && mkdir -p _site/docs && cp -r index.html domains.html style.css js _site/ && cp docs/social.png _site/docs/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
