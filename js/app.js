@@ -247,7 +247,7 @@
     return h('table', { class: 'dlist' }, h('tbody', null, entries.map(function (d) {
       var t = d.tracker;
       return h('tr', null,
-        h('td', null, d.domain),
+        h('td', null, t ? h('a', { href: 'domains.html#' + t.match, target: '_blank', rel: 'noopener', title: 'What is this?' }, d.domain) : d.domain),
         showCompany && t ? h('td', null, chip(t.company + (t.product ? ' \u00b7 ' + t.product : ''), t.category)) : null,
         h('td', { class: 'num' }, plural(d.hits, 'hit')),
         h('td', { class: 'num' }, d.last != null ? 'last ' + when(d.last) : ''));
